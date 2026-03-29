@@ -3,6 +3,7 @@ import { IRecipe } from "../types/IRecipe";
 import { IngredientTransitions } from "../types/IngredientTransitions";
 import { Opaque } from "../types/OpaqueType";
 import { IngredientType } from "../config/ingredients";
+import { TimeNumber } from "../types/Numbers";
 import { LevelMap } from "./LevelMap";
 import { invariant } from "./invariant";
 import { InteractiveStationDescription } from "./InteractiveStationDescription";
@@ -14,6 +15,8 @@ interface IInput {
   cookingStationTransitions: IngredientTransitions;
   supplyStationChoices: readonly IngredientType[];
   recipes: readonly IRecipe[];
+  levelTime: TimeNumber;
+  numberOfOrders: number;
 }
 
 export type LevelDescriptionID = Opaque<number, "LevelDescriptionID">;
@@ -28,6 +31,8 @@ export class LevelDescription {
   private cookingStation: InteractiveStationDescription;
   private supplyStationChoices: readonly IngredientType[];
   private recipes: readonly IRecipe[];
+  private levelTime: TimeNumber;
+  private numberOfOrders: number;
 
   constructor({
     name,
@@ -36,6 +41,8 @@ export class LevelDescription {
     cookingStationTransitions,
     supplyStationChoices,
     recipes,
+    levelTime,
+    numberOfOrders,
   }: IInput) {
     this.id = nextID as LevelDescriptionID;
     nextID++;
@@ -52,6 +59,8 @@ export class LevelDescription {
 
     this.supplyStationChoices = supplyStationChoices;
     this.recipes = recipes;
+    this.levelTime = levelTime;
+    this.numberOfOrders = numberOfOrders;
 
     invariant(
       this.recipes.every(
@@ -87,5 +96,13 @@ export class LevelDescription {
 
   getRecipes(): readonly IRecipe[] {
     return this.recipes;
+  }
+
+  getLevelTime(): TimeNumber {
+    return this.levelTime;
+  }
+
+  getNumberOfOrders(): number {
+    return this.numberOfOrders;
   }
 }

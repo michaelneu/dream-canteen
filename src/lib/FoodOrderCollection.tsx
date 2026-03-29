@@ -1,7 +1,7 @@
 import React from "react";
 import { IRenderable } from "../types/IRenderable";
 import { Group } from "../components/primitives/Group";
-import { BLOCK_SIZE, MAX_RECIPES } from "../config";
+import { BLOCK_SIZE } from "../config";
 import { FoodOrder } from "./FoodOrder";
 import { Plate } from "./Plate";
 import { areSetsEqual } from "./areSetsEqual";
@@ -20,7 +20,9 @@ export class RecipeCollection implements IRenderable {
     collection: RecipeCollection,
     levelDescription: LevelDescription,
   ): RecipeCollection {
-    if (collection.getOrders().length === MAX_RECIPES) {
+    if (
+      collection.getOrders().length === levelDescription.getNumberOfOrders()
+    ) {
       return collection;
     }
 

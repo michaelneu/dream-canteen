@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useGameStateContext } from "../contexts/GameStateContext";
-import { BLOCK_SIZE, GAME_DURATION } from "../config";
+import { BLOCK_SIZE } from "../config";
 import { Percentage, TimeNumber } from "../types/Numbers";
 import { useIntervalDuringGame } from "../hooks/useIntervalDuringGame";
 import { currentTime } from "../lib/currentTime";
@@ -17,7 +17,7 @@ interface IProps {
 
 export function Timer({ x, y }: IProps) {
   const {
-    state: { startTime },
+    state: { startTime, levelDescription },
   } = useGameStateContext();
 
   const [passedTimePercentage, setPassedTimePercentage] = useState(
@@ -27,7 +27,9 @@ export function Timer({ x, y }: IProps) {
   useIntervalDuringGame(
     () => {
       const passedTime = currentTime() - startTime;
-      setPassedTimePercentage((passedTime / GAME_DURATION) as Percentage);
+      setPassedTimePercentage(
+        (passedTime / levelDescription.getLevelTime()) as Percentage,
+      );
     },
     (passedTimePercentage > 0 ? 100 : 0) as TimeNumber,
   );
