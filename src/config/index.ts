@@ -8,7 +8,7 @@ export const MOVEMENT_SPEED = 10;
 export const BLOCK_GRAB_DISTANCE = 80;
 export const BLOCK_PUT_DOWN_DISTANCE = 150;
 
-export const GAME_DURATION = (2 * ONE_MINUTE) as TimeNumber;
+export const GAME_DURATION = (0.5 * ONE_MINUTE) as TimeNumber;
 
 export const PREPARE_STATION_PROGRESS_CHANGE = 5 as Percentage;
 export const COOKING_STATION_PROGRESS_CHANGE = 1 as Percentage;
