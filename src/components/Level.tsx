@@ -14,12 +14,13 @@ export function Level() {
   } = useGameStateContext();
 
   usePeriodicArgumentLessDispatch(
-    [
-      ActionType.DropIngredient,
-      ActionType.CleanUpExpiredIngredients,
-      ActionType.AddNewRandomRecipe,
-    ],
+    [ActionType.DropIngredient, ActionType.CleanUpExpiredIngredients],
     ONE_SECOND,
+  );
+
+  usePeriodicArgumentLessDispatch(
+    [ActionType.AddNewRandomRecipe],
+    (5 * ONE_SECOND) as TimeNumber,
   );
 
   usePeriodicArgumentLessDispatch(
