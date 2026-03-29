@@ -39,12 +39,11 @@ export function Game() {
   }
 
   function handleNextLevel() {
-    const otherLevels = LEVELS.filter(
-      (level) => level.getID() !== selectedLevelID,
+    const currentLevelIndex = LEVELS.findIndex(
+      (level) => level.getID() === selectedLevelID,
     );
-    const randomLevel =
-      otherLevels[Math.floor(Math.random() * otherLevels.length)];
-    setSelectedLevelID(randomLevel.getID());
+    const nextLevelIndex = (currentLevelIndex + 1) % LEVELS.length;
+    setSelectedLevelID(LEVELS[nextLevelIndex].getID());
     setRestartKey((value) => value + 1);
   }
 
