@@ -140,25 +140,6 @@ export class LevelMap {
 
     invariant(grid.length % 4 === 0, "Maps need to be multiples of 4 high");
 
-    const blockConstructorNames = new Set(
-      this.getAllBlockTypes().map((type) => type.name),
-    );
-
-    for (const row of grid) {
-      invariant(row.length % 4 === 0, "Rows need to be multiples of 4 wide");
-
-      for (const cell of row) {
-        blockConstructorNames.delete(cell.constructor.name);
-      }
-    }
-
-    invariant(
-      blockConstructorNames.size === 0,
-      `Missing some block types: ${Array.from(blockConstructorNames).join(
-        ", ",
-      )}`,
-    );
-
     return new LevelMap(grid);
   }
 
