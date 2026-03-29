@@ -4,11 +4,16 @@ import { FullScreenMenu } from "./FullScreenMenu";
 import { MonospaceText } from "./primitives/MonospaceText";
 
 enum MenuOptions {
+  NextLevel,
   Restart,
   ExitToMenu,
 }
 
 const OPTIONS = [
+  {
+    label: "Go To Next Level",
+    value: MenuOptions.NextLevel,
+  },
   {
     label: "Restart",
     value: MenuOptions.Restart,
@@ -22,9 +27,14 @@ const OPTIONS = [
 interface IProps {
   onExitToMainMenu: () => void;
   onRestart: () => void;
+  onNextLevel: () => void;
 }
 
-export function GameOverMenu({ onExitToMainMenu, onRestart }: IProps) {
+export function GameOverMenu({
+  onExitToMainMenu,
+  onRestart,
+  onNextLevel,
+}: IProps) {
   const {
     state: {
       pause,
@@ -53,6 +63,10 @@ export function GameOverMenu({ onExitToMainMenu, onRestart }: IProps) {
       options={OPTIONS}
       onSelectOption={(option) => {
         switch (option) {
+          case MenuOptions.NextLevel:
+            onNextLevel();
+            return;
+
           case MenuOptions.Restart:
             onRestart();
             return;

@@ -38,6 +38,16 @@ export function Game() {
     setRestartKey((value) => value + 1);
   }
 
+  function handleNextLevel() {
+    const otherLevels = LEVELS.filter(
+      (level) => level.getID() !== selectedLevelID,
+    );
+    const randomLevel =
+      otherLevels[Math.floor(Math.random() * otherLevels.length)];
+    setSelectedLevelID(randomLevel.getID());
+    setRestartKey((value) => value + 1);
+  }
+
   return (
     <GameStateContext.Provider
       key={selectedLevel.getID() + restartKey}
@@ -62,6 +72,7 @@ export function Game() {
       <GameOverMenu
         onExitToMainMenu={handleExitToMainMenu}
         onRestart={handleRestart}
+        onNextLevel={handleNextLevel}
       />
     </GameStateContext.Provider>
   );
