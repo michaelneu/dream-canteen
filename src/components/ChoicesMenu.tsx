@@ -43,8 +43,20 @@ export function ChoicesMenu<T extends IRenderable>({
       (value) => (value + 1) % itemCountIncludingCloseButton,
     );
   });
+  useKeyDownWhileGameIsRunning(Keys.D, () => {
+    setSelectedChoiceIndex(
+      (value) => (value + 1) % itemCountIncludingCloseButton,
+    );
+  });
 
   useKeyDownWhileGameIsRunning(Keys.ArrowLeft, () => {
+    setSelectedChoiceIndex(
+      (value) =>
+        (itemCountIncludingCloseButton + (value - 1)) %
+        itemCountIncludingCloseButton,
+    );
+  });
+  useKeyDownWhileGameIsRunning(Keys.A, () => {
     setSelectedChoiceIndex(
       (value) =>
         (itemCountIncludingCloseButton + (value - 1)) %

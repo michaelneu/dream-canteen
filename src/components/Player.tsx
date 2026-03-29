@@ -19,9 +19,16 @@ const SPRITE_SCALE_FACTOR = 1.1;
 
 export function Player() {
   const isDownKeyDown = useIsKeyPressed(Keys.ArrowDown);
+  const isSKeyDown = useIsKeyPressed(Keys.S);
+
   const isUpKeyDown = useIsKeyPressed(Keys.ArrowUp);
+  const isWKeyDown = useIsKeyPressed(Keys.W);
+
   const isLeftKeyDown = useIsKeyPressed(Keys.ArrowLeft);
+  const isAKeyDown = useIsKeyPressed(Keys.A);
+
   const isRightKeyDown = useIsKeyPressed(Keys.ArrowRight);
+  const isDKeyDown = useIsKeyPressed(Keys.D);
 
   const {
     dispatch,
@@ -41,10 +48,10 @@ export function Player() {
   } = useGameStateContext();
 
   const movement = {
-    isDownKeyDown,
-    isLeftKeyDown,
-    isRightKeyDown,
-    isUpKeyDown,
+    isDownKeyDown: isDownKeyDown || isSKeyDown,
+    isLeftKeyDown: isLeftKeyDown || isAKeyDown,
+    isRightKeyDown: isRightKeyDown || isDKeyDown,
+    isUpKeyDown: isUpKeyDown || isWKeyDown,
   };
 
   useKeyboardNavigation(movement);
@@ -64,14 +71,14 @@ export function Player() {
     } as Actions);
   });
 
-  useKeyDownWhileGameIsRunning(Keys.A, () => {
+  useKeyDownWhileGameIsRunning(Keys.Control, () => {
     dispatch({
       data: null,
       type: ActionType.ActivateAbility,
     });
   });
 
-  useKeyUp(Keys.A, () => {
+  useKeyUp(Keys.Control, () => {
     dispatch({
       data: null,
       type: ActionType.DeactivateAbility,

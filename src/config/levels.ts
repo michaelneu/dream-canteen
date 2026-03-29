@@ -8,14 +8,14 @@ export const LEVELS: readonly LevelDescription[] = [
   new LevelDescription({
     cookingStationTransitions: new Map([]),
     levelMap: LevelMap.fromStringRepresentation(`
-        0000000000000000
-        0111112112111110
-        0200000000000020
-        04000005000x0060
-        0200000000000020
-        0100000000000010
-        0111121728111110
-        0000000000000000
+        000000000000
+        012112111110
+        010000000020
+        0105000x0060
+        010000000020
+        010000000010
+        012172811110
+        000000000000
       `),
     levelTime: (5 * ONE_SECOND) as TimeNumber,
     name: "Level 1",
